@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #271522;
+  --plum: #6e2a5b;
+  --plum-soft: #f4e8f0;
+  --gold: #c2933f;
+  --gold-soft: #f7eedd;
+  --canvas: #fffcfa;
+  --line: #ece0e8;
+  /* The live "world" accent — swapped by the Two-Worlds toggle (§2). */
+  --accent: var(--plum);
+  --accent-wash: var(--plum-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Two-Worlds section wash — keyed off the data-world attribute React flips.
+   Applied instantly (no CSS transition): the panel's card cross-fade and the
+   sliding accent pill carry the motion, and a transition on this element stalls
+   against framer-motion's layoutId frame loop. */
+#treatments[data-world="skin"] {
+  background-color: rgba(244, 232, 240, 0.33); /* plum-soft wash */
+}
+#treatments[data-world="aesthetics"] {
+  background-color: rgba(247, 238, 221, 0.5); /* gold-soft wash */
+}
+
+@layer components {
+  /* Tracked uppercase label — Hanken Grotesk, never mono (§2 type) */
+  .label {
+    font-family: var(--font-hanken), system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow {
+    font-family: var(--font-hanken), system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
+
+  /* Gold primary button — the conversion CTA */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 999px;
+    background-color: var(--gold);
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.06);
+  }
+
+  /* Ghost / outline button */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--plum);
+    color: var(--plum);
+  }
+
+  /* Soft rounded surface with very light shadow (§2 layout) */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(39, 21, 34, 0.04), 0 8px 24px -16px rgba(39, 21, 34, 0.18);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Drives off the live --accent variable so the toggle re-tints in one place */
+  .accent-text {
+    color: var(--accent);
+  }
+  .accent-bg {
+    background-color: var(--accent);
+  }
+  .accent-wash {
+    background-color: var(--accent-wash);
+  }
+  .accent-border {
+    border-color: var(--accent);
+  }
+}
+
+/* Visible focus ring for keyboard users (§5) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--plum);
+  color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
